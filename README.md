@@ -65,7 +65,7 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 | + many more | | [See full list below](https://pythonstb.gitlab.io/pypi312/wheels/) |
 
 <details>
-<summary><h1>Some of Package List</h1></summary>
+<summary><h2>Some of Package List</h2></summary>
 
 | Package | Architectures |
 |---------|---------------|
