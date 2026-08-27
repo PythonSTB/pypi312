@@ -215,7 +215,7 @@ PipManager is a built-in package manager for installing Python packages on Andro
 
 ## License
 
-MIT
+Proprietary
 
 ---
 
@@ -224,6 +224,6 @@ MIT
 **Built with care for the Android Python community**<br>
 **Creator and Coder by RIMI Dev**
 
-[Python](https://www.python.org/) • [Android](https://developer.android.com) • [PEP 503](https://peps.python.org/pep-0503/)
+[Python](https://www.python.org/) • [Android](https://developer.android.com)
 
 </div>
