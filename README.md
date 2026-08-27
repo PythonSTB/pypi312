@@ -7,7 +7,7 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Android](https://img.shields.io/badge/Android-24+-green?logo=android&logoColor=white)](https://developer.android.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Dual Arch](https://img.shields.io/badge/Dual%20Arch-arm64_+_x86_64-brightgreen)](https://pythonstb.gitlab.io/pypi312/wheels/)
+[![Arch](https://img.shields.io/badge/Arch-arm64_+_x86__64-orange)](https://pythonstb.gitlab.io/pypi312/wheels/)
 
 </div>
 
