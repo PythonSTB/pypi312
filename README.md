@@ -69,8 +69,6 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 
 | Package | Architectures |
 |---------|---------------|
-| aiohappyeyeballs | pure Python |
-| aiosignal | pure Python |
 | aiohttp | arm64_v8a, x86_64 |
 | blosc | arm64_v8a, x86_64 |
 | brotli | arm64_v8a, x86_64 |
@@ -78,9 +76,7 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 | contourpy | arm64_v8a, x86_64 |
 | duckdb | arm64_v8a, x86_64 |
 | greenlet | arm64_v8a, x86_64 |
-| idna | pure Python |
 | lightgbm | arm64_v8a, x86_64 |
-| lxml-html-clean | pure Python |
 | markupsafe | arm64_v8a, x86_64 |
 | msgpack | arm64_v8a, x86_64 |
 | numpy | arm64_v8a, x86_64 |
@@ -89,14 +85,10 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 | propcache | arm64_v8a, x86_64 |
 | psycopg2 | arm64_v8a, x86_64 |
 | pyaudio | arm64_v8a, x86_64 |
-| pycparser | pure Python |
-| pydantic | pure Python |
 | PyNaCl | arm64_v8a, x86_64 |
-| pytz | pure Python |
 | pyzmq | arm64_v8a, x86_64 |
 | rpds-py | arm64_v8a, x86_64 |
 | scipy | arm64_v8a, x86_64 |
-| typing-extensions | pure Python |
 | ujson | arm64_v8a, x86_64 |
 | wrapt | arm64_v8a, x86_64 |
 | yarl | arm64_v8a, x86_64 |
