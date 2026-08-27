@@ -215,7 +215,7 @@ PipManager is a built-in package manager for installing Python packages on Andro
 
 ## License
 
-Proprietary
+PROPRIETARY
 
 ---
 
