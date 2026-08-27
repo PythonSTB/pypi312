@@ -71,7 +71,7 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 |---------|---------------|
 | aiohappyeyeballs | pure Python |
 | aiosignal | pure Python |
-| attrs | pure Python |
+| aiohttp | arm64_v8a, x86_64 |
 | blosc | arm64_v8a, x86_64 |
 | brotli | arm64_v8a, x86_64 |
 | cchardet | arm64_v8a, x86_64 |
