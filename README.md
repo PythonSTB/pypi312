@@ -6,8 +6,8 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Android](https://img.shields.io/badge/Android-24+-green?logo=android&logoColor=white)](https://developer.android.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PEP 503](https://img.shields.io/badge/PEP-503-compliant-brightgreen)](https://peps.python.org/pep-0503/)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red)](LICENSE)
+[![PEP 503](https://img.shields.io/badge/PEP-503-compliant-brightgreen)](https://pypi.org/project/pip/)
 
 </div>
 
