@@ -1,1 +1,1 @@
-{"telethon": "--no-deps"}
+{"_help":"key=pkg_name, value=pip_flags", "package_name_here":"--no-deps"}
