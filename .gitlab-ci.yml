@@ -4,6 +4,7 @@ pages:
     - mkdir -p public
     - cp -r wheels public/
     - cp README.md public/
+    - cp nodeps_pkgs.json public/
   artifacts:
     paths:
       - public
