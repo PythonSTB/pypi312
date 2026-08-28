@@ -1,1 +1,1 @@
-{"_help":"key=pkg_name, value=pip_flags", "package_name_here":"--no-deps"}
+{"key_package_name":"value_as_pip_flags_example_--no-deps"}
