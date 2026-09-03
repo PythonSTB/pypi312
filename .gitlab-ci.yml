@@ -5,6 +5,7 @@ pages:
     - cp -r wheels public/
     - cp README.md public/
     - cp index.html public/
+    - cp nodeps_pkgs.json public/
   artifacts:
     paths:
       - public
