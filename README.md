@@ -194,6 +194,8 @@ PipManager is a built-in package manager for installing Python packages on Andro
 - **Upgrade** — upgrade to latest version
 - **Reinstall** — force reinstall
 - **Uninstall** — remove a package
+- **NoDeps** — install without dependencies
+- **NoCache** — install without using the cache
 
 **Features:**
 - Live pip output in built-in terminal
