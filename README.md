@@ -61,6 +61,7 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 | PyYAML | arm64_v8a, x86_64 | YAML parser |
 | scikit-image | arm64_v8a, x86_64 | Image algorithms |
 | scipy | arm64_v8a, x86_64 | Scientific computing |
+| tkinter | arm64_v8a, x86_64 | GUI toolkit (Tcl/Tk 8.6) |
 | + many more | | [See full list below](https://pythonstb.gitlab.io/pypi312/wheels/) |
 
 <details>
