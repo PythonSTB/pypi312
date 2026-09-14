@@ -190,6 +190,10 @@ PipManager is a built-in package manager for installing Python packages on Andro
 | `numpy pandas duckdb` | Install 3 packages at once |
 | `colorama pyyaml six` | Install multiple small packages |
 
+### PythonSTB App Overview
+
+![PythonSTB Screenshot](PythonSTB_Screenshot.png)
+
 **Options:**
 - **Upgrade** — upgrade to latest version
 - **Reinstall** — force reinstall
