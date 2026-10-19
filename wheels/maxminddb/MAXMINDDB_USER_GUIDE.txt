@@ -27,15 +27,13 @@ dependency of `proxybroker`, so installing proxybroker pulls it in.
 
 2. HOW TO INSTALL
 -----------------
-  * PipManager -> Packages -> maxminddb -> Install. The app picks the file
-    matching your device (arm64_v8a on real phones, x86_64 on emulators).
-  * Manual: copy `maxminddb-3.2.0-cp312-cp312-android_24_<arch>.whl` into
-    /sdcard/Download/ and install it from PipManager; `<arch>` is `arm64_v8a`
-    or `x86_64`.
-  * Verify: run `Test_MaxMindDb.py` from the Scripts/Tests folder (section 8).
 
-  This wheel works on the app's Python 3.12 runtime; no other Python version is
-  required.
+1. Open PythonSTB and go to PipManager.
+2. Write `maxminddb` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 3. HOW TO IMPORT
 ----------------

@@ -27,14 +27,14 @@ Device types: ARM64 phones and TVs, and x86_64 emulators.
 
 HOW TO INSTALL
 --------------
-PipManager in the app:  Packages -> psycopg2 -> Install
 
-Or from a shell / script:
-    pip install psycopg2-2.9.12-cp312-cp312-android_24_arm64_v8a.whl
+1. Open PythonSTB and go to PipManager.
+2. Write `psycopg2` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-Pick the file that matches the device:
-  * ARM64 phone or TV -> the arm64_v8a file
-  * x86_64 emulator    -> the x86_64 file
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 If another copy of psycopg2 is present, remove it first so the two do not
 overwrite each other:  pip uninstall psycopg2 -y

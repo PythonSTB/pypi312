@@ -10,17 +10,14 @@ Pure Python RSA implementation. Provides RSA encryption, decryption,
 signing, and verification without C extensions.
 
 INSTALL:
-pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/rsa/ rsa
 
-QUICK START:
-import rsa
+1. Open PythonSTB and go to PipManager.
+2. Write `rsa` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-(pubkey, privkey) = rsa.newkeys(512)
-message = b'Hello World'
-encrypted = rsa.encrypt(message, pubkey)
-decrypted = rsa.decrypt(encrypted, privkey)
-signature = rsa.sign(message, privkey, 'SHA-256')
-rsa.verify(message, signature, pubkey)
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 FEATURES:
 - Key generation (newkeys)

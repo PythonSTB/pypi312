@@ -10,10 +10,13 @@ WHAT IS PYRSS2GEN?
   PyRSS2Gen generates RSS 2.0 feed XML documents from Python data structures.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/pyrss2gen/ pyrss2gen
 
-QUICK START:
-  import PyRSS2Gen
+1. Open PythonSTB and go to PipManager.
+2. Write `pyrss2gen` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
   # See Test_Pyrss2gen.py for full usage examples
 

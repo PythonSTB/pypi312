@@ -12,6 +12,17 @@ TABLE OF CONTENTS
   6. Troubleshooting
 
 ================================================================================
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `xgboost` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 1. OVERVIEW
 ================================================================================
 
@@ -28,12 +39,8 @@ ABI:            Fixed __ndk1 ABI issue for Android
 2. INSTALLATION
 ================================================================================
 
-  pip install xgboost-<version>-cp312-cp312-linux_aarch64.whl
 
 Dependencies (install first):
-  pip install scipy-<version>-cp312-cp312-linux_aarch64.whl
-  pip install narwhals-<version>-py3-none-any.whl
-  pip install numpy-<version>-cp312-cp312-linux_aarch64.whl
 
 After install, verify:
   python -c "import xgboost; print(xgboost.__version__)"
@@ -178,16 +185,12 @@ After install, verify:
 ================================================================================
 
   ERROR: "No module named 'xgboost'"
-    -> Install xgboost wheel: pip install xgboost-<ver>-cp312-cp312-linux_aarch64.whl
 
   ERROR: "No module named 'scipy'"
-    -> Install scipy: pip install scipy-<ver>-cp312-cp312-linux_aarch64.whl
 
   ERROR: "No module named 'narwhals'"
-    -> Install narwhals: pip install narwhals-<ver>-py3-none-any.whl
 
   ERROR: "No module named 'numpy'"
-    -> Install numpy: pip install numpy-<ver>-cp312-cp312-linux_aarch64.whl
 
   ERROR: ImportError with __ndk1 ABI
     -> This was the original Android build issue
@@ -220,7 +223,6 @@ After install, verify:
     - Check file is not corrupted
 
   STORAGE:
-    - Wheel: ~15-20 MB
     - Installed: ~20-25 MB
     - Model files: ~1-100 KB typical
 

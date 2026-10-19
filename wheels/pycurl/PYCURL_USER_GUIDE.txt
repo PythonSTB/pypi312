@@ -26,6 +26,17 @@ Features:
 
     import pycurl
     print(pycurl.version)
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pycurl` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
     # libcurl/7.88.1 OpenSSL/3.1.4 ... brotli/1.0.9 ...
 
 
@@ -34,7 +45,6 @@ Features:
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install pycurl
 
 Quick smoke test:
     import pycurl

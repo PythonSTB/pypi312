@@ -10,10 +10,13 @@ WHAT IS TYPING_EXTENSIONS?
   typing_extensions provides backports and experimental features for the typing module.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/typing-extensions/ typing-extensions
 
-QUICK START:
-  import typing_extensions
+1. Open PythonSTB and go to PipManager.
+2. Write `typing-extensions` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
   # See Test_TypingExtensions.py for full usage examples
 

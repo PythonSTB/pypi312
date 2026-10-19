@@ -9,10 +9,13 @@ WHAT IT IS
   Self-contained: NO dependencies, single import, works offline.
 
 INSTALL
-  1. In the app open PipManager, install the wheel matching your device:
-       tgcrypto-1.2.5-cp312-cp312-android_24_arm64_v8a.whl  (physical phones)
-       tgcrypto-1.2.5-cp312-cp312-android_24_x86_64.whl     (emulators)
-  2. Verify: run Test_Tgcrypto.py from Scripts - expect 10/10 PASS, exit 0.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `tgcrypto` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 QUICK START
   import os

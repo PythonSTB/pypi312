@@ -8,15 +8,15 @@ WHAT IT IS
   Compute pressures, enthalpies, densities and phase states directly on
   device for engineering, HVAC and refrigeration work.
 
-FILES
-  coolprop-7.2.0-11-cp312-cp312-android_24_arm64_v8a.whl  (real phones)
-  coolprop-7.2.0-11-cp312-cp312-android_24_x86_64.whl    (emulators)
-  Test_CoolProp.py  (device test, expect 6 PASS / 0 FAIL)
 
 INSTALL
-  1. pip install numpy (required dep).
-  2. Install the wheel matching your arch (normal install).
-  3. Run Tests/Test_CoolProp.py.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `coolprop` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 USAGE
   from CoolProp.CoolProp import PropsSI

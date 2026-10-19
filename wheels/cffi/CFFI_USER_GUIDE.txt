@@ -16,6 +16,17 @@ In PythonSTB, cffi is used by:
   - pycares (c-ares DNS resolver)
   - Any package that wraps C libraries
 
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `cffi` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 QUICK START
 -----------
 from cffi import FFI

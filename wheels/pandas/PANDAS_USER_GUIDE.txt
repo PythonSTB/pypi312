@@ -17,6 +17,17 @@ In PythonSTB, pandas is used for:
   - Analytics and statistics
   - CSV/JSON data processing
 
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pandas` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 QUICK START
 -----------
 import pandas as pd

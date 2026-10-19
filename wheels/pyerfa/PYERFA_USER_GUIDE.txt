@@ -15,15 +15,13 @@ scalars or arrays. This package bundles the ERFA 2.0.1 C sources
 
 INSTALL
 -------
-1. Install the numpy 2.5.2 Android wheel FIRST (from its own package
-   folder — pyerfa declares ``Requires-Dist: numpy>=1.19.3`` and numpy
-   lives in its own folder per house rule, NOT in this folder).
-2. Install ONE matching wheel from this package's STANDALONE folder:
-     pyerfa-2.0.1.5-cp312-cp312-android_24_arm64_v8a.whl  (real phones)
-     pyerfa-2.0.1.5-cp312-cp312-android_24_x86_64.whl     (emulators)
-3. Copy Test_Pyerfa.py to the app Scripts folder and run it.
-   ALL 13 checks must print [PASS] and the summary must read
-   "13 passed, 0 failed".
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pyerfa` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 QUICK START
 -----------

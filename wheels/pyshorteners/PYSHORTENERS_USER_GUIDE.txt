@@ -6,8 +6,13 @@ pyshorteners 1.0.1 - URL shortener library (tinyurl, bitly, adfly, ...).
 Pure-Python wheel, official sdist build, unmodified.
 
 INSTALL
-    pip install pyshorteners
-    (needs: requests - already in repo)
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pyshorteners` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 USE
     import pyshorteners

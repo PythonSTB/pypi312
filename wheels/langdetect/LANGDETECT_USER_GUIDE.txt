@@ -44,14 +44,13 @@ Check it: python -c "import langdetect as ld; print(ld.detect('Hello.'))"
 
 HOW TO INSTALL
 --------------
-1. Install `six` first: langdetect requires it at runtime and cannot be
-   imported without it (a tiny universal package).
-       pip install six-1.17.0-py2.py3-none-any.whl
-2. Install langdetect: PipManager -> Packages -> langdetect -> Install
-3. Run Test_Langdetect.py from the Scripts/Tests folder to check it.
 
-The same package file serves every device and every Android architecture, so
-nothing depends on whether you are on a phone or on an emulator.
+1. Open PythonSTB and go to PipManager.
+2. Write `langdetect` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 
 QUICK START

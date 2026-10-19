@@ -20,14 +20,13 @@ Brave, Opera and several mobile and bot profiles. The list is in
 
 HOW TO INSTALL
 --------------
-1. Copy the wheel file `tls_client-2.0.0-cp312-cp312-android_24_arm64_v8a.whl`
-   (phones) or `tls_client-2.0.0-cp312-cp312-android_24_x86_64.whl` (emulators)
-   to a folder on the device, for example `/storage/emulated/0/Download/`.
-2. Open PythonSTB and go to PipManager.
-3. Pick "Install from file" and choose the wheel you copied.
-4. Wait for the install to finish. There is nothing else to install - this
-   package has no other dependencies.
 
+1. Open PythonSTB and go to PipManager.
+2. Write `tls-client` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 QUICK START
 -----------

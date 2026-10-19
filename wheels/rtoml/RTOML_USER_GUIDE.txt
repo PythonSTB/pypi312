@@ -22,12 +22,13 @@ Install the single wheel and you are done. rtoml is a dependency of `ipscout`.
 
 HOW TO INSTALL
 --------------
-* PipManager -> Packages -> rtoml -> Install. The device picks the right file for
-  its own ABI automatically (arm64_v8a on real phones, x86_64 on emulators).
-* Manual install: copy `rtoml-0.14.0-cp312-cp312-android_24_<abi>.whl` into
-  /sdcard/Download/ and install it from PipManager.
-* Then run `Test_Rtoml.py` from the Scripts/Tests folder (see "HOW TO TEST").
-* Requires Android 7.0 (API 24) or newer and Python 3.12.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `rtoml` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 HOW TO IMPORT
 -------------

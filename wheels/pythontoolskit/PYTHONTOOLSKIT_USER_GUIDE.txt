@@ -42,14 +42,14 @@ first and NetworkScanner starts working.
 
 HOW TO INSTALL
 --------------
-1. Install PythonToolsKit: PipManager -> Packages -> PythonToolsKit -> Install
-2. Run Test_PythonToolsKit.py from the Scripts/Tests folder to check it.
 
-There is nothing to install before it. The package declares no runtime
-dependencies, so no other wheel has to be fetched first.
+1. Open PythonSTB and go to PipManager.
+2. Write `pythontoolskit` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-The same single package file works on every device and every Android
-architecture, because the package contains no device-specific code at all.
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 Optional extras, only needed for the one module each:
   * scapy         -> PythonToolsKit.ScapyTools (network interface discovery)

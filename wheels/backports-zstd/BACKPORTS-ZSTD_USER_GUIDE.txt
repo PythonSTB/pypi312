@@ -4,27 +4,19 @@
 
 Package:  backports.zstd 1.7.0  (backport of PEP-784 / CPython 3.14
           compression.zstd for Python 3.10-3.13; here built for 3.12)
-Wheels:   backports_zstd-1.7.0-cp312-cp312-android_24_arm64_v8a.whl
-          backports_zstd-1.7.0-cp312-cp312-android_24_x86_64.whl
 Needs:    CPython 3.12 on Android (PythonSTB). No other downloads:
           libzstd is statically compiled INTO the extension, and the
           wheels have no Requires-Dist dependencies.
 
 1. INSTALL
-  Install the wheel matching your device ABI with the PipManager
-  (FULL/STANDALONE question does not apply: this package is
-  self-contained, one .whl per ABI, nothing else to install).
 
-2. IMPORT (copy this pattern -- on 3.14+ use the stdlib instead)
-  import sys
-  if sys.version_info >= (3, 14):
-      from compression import zstd
-  else:
-      from backports import zstd
+1. Open PythonSTB and go to PipManager.
+2. Write `backports-zstd` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-  Check you got the native extension (not the CFFI fallback):
-      import backports.zstd._zstd as _e
-      assert _e.__file__.endswith(".so"), _e.__file__
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 3. QUICK EXAMPLES
   # one-shot

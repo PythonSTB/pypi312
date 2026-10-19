@@ -7,6 +7,17 @@
   Written for: Python 3.12 (RIMI build) on Android
   Version:     contourpy 1.3.1 (native, C++)
   Installed:   /data/user/0/com.pythonstb.rimi/files/python/lib/python3.12/site-packages/
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `contourpy` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 ================================================================================
 
 
@@ -31,7 +42,6 @@ You can also call it directly for raw contour geometry.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install contourpy
 
 Quick smoke test:
     import contourpy

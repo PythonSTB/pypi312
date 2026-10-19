@@ -10,10 +10,13 @@ WHAT IS ASKS?
   asks is an async HTTP library built on asyncio, offering a requests-like API for making HTTP requests without blocking.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/asks/ asks
 
-QUICK START:
-  import asks
+1. Open PythonSTB and go to PipManager.
+2. Write `asks` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
   # See Test_Asks.py for full usage examples
 

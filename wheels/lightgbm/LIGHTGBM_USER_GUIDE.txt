@@ -33,7 +33,6 @@ Typical use: train a model to predict a target from features.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install lightgbm
 
 Quick smoke test:
     import lightgbm as lgb
@@ -52,6 +51,17 @@ Quick smoke test:
 
     import lightgbm as lgb
     import numpy as np
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `lightgbm` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # From lists
     data = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -214,7 +224,6 @@ Custom evaluation:
 --------------------------------------------------------------------------------
 
 - lightgbm requires scipy and narwhals at runtime. Install them first:
-    pip install scipy narwhals
 - Binary classification uses log-loss by default. Use `pred > 0.5` for labels.
 - Multi-class returns shape (n_samples, n_classes) - use argmax for labels.
 - save_model uses a text format (.txt). This is lightgbm's native format.

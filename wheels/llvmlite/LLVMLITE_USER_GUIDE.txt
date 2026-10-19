@@ -22,12 +22,14 @@
 
   2. INSTALLATION
   ---------------
-  Install via PipManager in PythonSTB app:
-    pip install llvmlite-0.49.0-cp312-abi3-android_24_<ABI>.whl
 
-  Where <ABI> is arm64_v8a or x86_64 matching your device.
+1. Open PythonSTB and go to PipManager.
+2. Write `llvmlite` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-  Note: numpy must be installed BEFORE llvmlite.
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 ================================================================================
 
@@ -115,7 +117,6 @@
   6. DEPENDENCY ON NUMPY
   -----------------------
   llvmlite requires numpy. Ensure numpy is installed:
-    pip install numpy-<ver>-cp312-cp312-android_24_<ABI>.whl
 
   If you get ImportError for numpy, install it first.
 

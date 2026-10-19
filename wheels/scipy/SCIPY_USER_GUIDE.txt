@@ -12,6 +12,17 @@ TABLE OF CONTENTS
   6. Troubleshooting
 
 ================================================================================
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `scipy` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 1. OVERVIEW
 ================================================================================
 
@@ -28,10 +39,8 @@ Dependencies:   numpy only (runtime)
 2. INSTALLATION
 ================================================================================
 
-  pip install scipy-<version>-cp312-cp312-linux_aarch64.whl
 
 Dependencies:
-  pip install numpy-<version>-cp312-cp312-linux_aarch64.whl  (REQUIRED)
 
 After install, verify:
   python -c "import scipy; print(scipy.__version__); scipy.show_config()"
@@ -267,7 +276,6 @@ The show_config() output should show:
 ================================================================================
 
   ERROR: "No module named 'numpy'"
-    -> Install numpy FIRST: pip install numpy-<ver>-cp312-cp312-linux_aarch64.whl
 
   ERROR: "No module named 'scipy.linalg._flapack'"
     -> LAPACK routines missing. This is expected with f2c'd version.

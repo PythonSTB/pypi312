@@ -8,6 +8,17 @@
   Written for: Python 3.12 (RIMI build) on Android
   Version:     kiwisolver 1.4.7 (native, C++)
   Installed:   /data/user/0/com.pythonstb.rimi/files/python/lib/python3.12/site-packages/
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `kiwisolver` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 ================================================================================
 
 
@@ -29,7 +40,6 @@ You normally use it indirectly via matplotlib, but you can call it directly too.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install kiwisolver
 
 Quick smoke test:
     import kiwisolver

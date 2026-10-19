@@ -10,14 +10,14 @@ WHAT IS CRYPTG?
 VERSION: 0.6.0
 
 INSTALLATION:
-  Install the wheel matching your device architecture:
-  - ARM64: cryptg-0.6.0-cp312-abi3-android_24_arm64_v8a.whl
-  - x86_64: cryptg-0.6.0-cp312-abi3-android_24_x86_64.whl
 
-  via PipManager → Install → select the .whl file
+1. Open PythonSTB and go to PipManager.
+2. Write `cryptg` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-QUICK START:
-  import cryptg
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
   # AES IGE encryption (used by Telegram MTProto)
   key = b'0123456789abcdef'  # 16 bytes

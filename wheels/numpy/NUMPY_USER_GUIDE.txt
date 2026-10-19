@@ -40,7 +40,6 @@ are optimized (BLAS/LAPACK) on both arm64 and x86_64.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install numpy              # or install the wheel file directly
 
 Quick smoke test - run in your app:
     import numpy as np
@@ -61,6 +60,17 @@ Expected output pattern:
 --------------------------------------------------------------------------------
 
     import numpy as np
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `numpy` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # from a list
     a = np.array([1, 2, 3])                     # 1-D, dtype int64
@@ -517,16 +527,14 @@ numpy is the foundation for many packages already on the device:
 - np.asarray may share memory with the source (PIL image); use .copy() to
   detach.
 - OpenBLAS is compiled in - @ and np.linalg.* are fast; no action needed.
-- Wheels here are tagged cp312-cp312-linux_aarch64 / linux_x86_64
-  (this Android build uses the "linux" platform tag for numpy). Make sure you
-  install the wheel that matches the device ABI (arm64 phone vs x86_64 emulator).
+- PipManager picks the right build for your device automatically, whether it is a
+  real phone or an emulator. You do not choose a file yourself.
 - Temp files are not needed: save directly to /storage/emulated/0/Download/
   or any folder the app can write.
 - For very large arrays, watch memory: a float64 array of 10M elements uses
   80 MB. Use float32 or appropriate dtypes when possible.
-- Reinstall safety: keep a copy of the wheel file
-  (numpy-2.5.2-cp312-cp312-linux_aarch64.whl or _x86_64) in
-  /storage/emulated/0/Download/ so you can reinstall if needed.
+- Reinstall safety: if numpy ever stops importing, open PipManager and install
+  `numpy` again. There is no file for you to keep.
 
 ================================================================================
   END OF GUIDE

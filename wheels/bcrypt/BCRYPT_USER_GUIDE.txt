@@ -33,7 +33,6 @@ bcrypt is self-contained (Rust/PyO3 build), no external dependencies.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install bcrypt
 
 Quick smoke test - run in your app:
     import bcrypt
@@ -47,6 +46,17 @@ Quick smoke test - run in your app:
 --------------------------------------------------------------------------------
 
     import bcrypt
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `bcrypt` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # hash a password (generates random salt automatically)
     password = b"super secret password"

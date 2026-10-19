@@ -7,15 +7,15 @@ WHAT IT IS
   language models (Llama, Mistral, etc.) fully on-device, no server, no
   cloud. Private offline AI inference with CPU-optimized kernels.
 
-FILES
-  llama_cpp_python-0.3.32-2-cp312-cp312-android_24_arm64_v8a.whl  (real phones)
-  llama_cpp_python-0.3.32-2-cp312-cp312-android_24_x86_64.whl    (emulators)
-  Test_LlamaCppPython.py  (device test, expect 6 PASS / 0 FAIL)
 
 INSTALL
-  1. pip install diskcache jinja2   (pure deps, normal install with deps)
-  2. Install the wheel matching your arch (PipManager local file or URL).
-  3. Run Tests/Test_LlamaCppPython.py.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `llama-cpp-python` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 USAGE
   import llama_cpp

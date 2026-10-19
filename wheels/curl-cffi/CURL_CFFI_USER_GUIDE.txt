@@ -35,7 +35,6 @@ Dependencies: curl-impersonate (static), BoringSSL (built into .so).
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install curl_cffi
 
 Quick smoke test:
     from curl_cffi.requests import Session
@@ -49,6 +48,17 @@ Quick smoke test:
 --------------------------------------------------------------------------------
 
     from curl_cffi.requests import Session
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `curl-cffi` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # simple GET
     with Session(impersonate="chrome") as s:

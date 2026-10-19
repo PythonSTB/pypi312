@@ -34,7 +34,6 @@ switching - you choose exactly when to pause and resume.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install greenlet
 
 Quick smoke test:
     import greenlet
@@ -53,6 +52,17 @@ Expected output: ['hello']
 --------------------------------------------------------------------------------
 
     import greenlet
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `greenlet` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # Define a worker function
     result = []

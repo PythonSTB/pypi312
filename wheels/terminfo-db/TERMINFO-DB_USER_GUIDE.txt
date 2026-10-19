@@ -7,7 +7,13 @@ Pure-data wheel (11 terminals: xterm, xterm-256color, screen,
 screen-256color, linux, vt100, vt220, ansi, dumb, rxvt, tmux-256color).
 
 INSTALL
-    pip install terminfo-db
+
+1. Open PythonSTB and go to PipManager.
+2. Write `terminfo-db` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 USE
     import curses

@@ -35,7 +35,6 @@ This Android build includes: core, imgproc modules only (lightweight).
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install opencv-python
 
 Quick smoke test:
     import cv2
@@ -54,6 +53,17 @@ This Android build's __init__.py uses ctypes.CDLL to pre-load .so files in
 dependency order before importing the cv2 module:
 
     import ctypes, os, sys
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `opencv-python` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # Add package dir to LD_LIBRARY_PATH
     _dir = os.path.dirname(os.path.abspath(__file__))
@@ -304,7 +314,6 @@ Origin is top-left corner.
   If you see ImportError or undefined symbol, check that libopencv_core.so
   and libopencv_imgproc.so are in the cv2/ package directory.
 
-- numpy must be installed first: `pip install numpy`
 
 - Wheels are tagged cp312-cp312-linux_<ABI>. Install the correct ABI wheel.
 

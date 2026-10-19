@@ -12,14 +12,14 @@ WHAT IS PROPCACHE?
   the result of a property computation in the instance's own cache dict.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/propcache/ propcache
 
-QUICK START:
-  from propcache import under_cached_property
+1. Open PythonSTB and go to PipManager.
+2. Write `propcache` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-  class A:
-      def __init__(self):
-          self._cache = {}
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
       @under_cached_property
       def value(self):

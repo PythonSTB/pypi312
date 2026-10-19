@@ -35,7 +35,6 @@ aiohttp depends on: multidict, frozenlist, yarl, propcache, aiosignal, attrs.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install aiohttp
 
 Quick smoke test - run in your app:
     import aiohttp, asyncio
@@ -67,6 +66,17 @@ Quick smoke test - run in your app:
 --------------------------------------------------------------------------------
 
     import aiohttp
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `aiohttp` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # default session
     session = aiohttp.ClientSession()

@@ -8,14 +8,13 @@ WHAT IT IS
   recoloring, CLI tool `wordcloud_cli`).
 
 INSTALL
-  1. Install the dependencies first (in this order):
-       numpy 2.5.2          (NATIVE wheel, STANDALONE)
-       pillow               (NATIVE wheel, STANDALONE)
-       matplotlib           (NATIVE wheel + its own deps)
-  2. Install ONE of (match your device ABI):
-       wordcloud-1.9.6-cp312-cp312-android_24_x86_64.whl    (emulator / x86_64)
-       wordcloud-1.9.6-cp312-cp312-android_24_arm64_v8a.whl (real phone / ARM64)
-  3. Requires-Python: >=3.9 (app runs 3.12 - OK).
+
+1. Open PythonSTB and go to PipManager.
+2. Write `wordcloud` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 QUICK START
   from wordcloud import WordCloud

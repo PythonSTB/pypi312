@@ -35,7 +35,6 @@ to files in memory -- no display/GUI needed.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install matplotlib
 
 Quick smoke test:
     import matplotlib
@@ -102,6 +101,17 @@ Histogram:
 
     fig, ax = plt.subplots()
     ax.plot([1, 2, 3], [1, 4, 9])
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `matplotlib` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # PNG (raster, good for screens)
     fig.savefig("/storage/emulated/0/Download/plot.png", dpi=150)

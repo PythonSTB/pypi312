@@ -20,13 +20,16 @@ fast Redis protocol parsing and serialization.
   2. INSTALLATION
 ================================================================================
 
-From Android shell or Termux:
+1. Open PythonSTB and go to PipManager.
+2. Write `hiredis` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-    pip install /path/to/hiredis-*.whl
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 Or from within a build environment:
 
-    python -m pip install --no-build-isolation hiredis
 
 ================================================================================
   3. VERIFICATION

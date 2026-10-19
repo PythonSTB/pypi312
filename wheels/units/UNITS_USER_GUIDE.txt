@@ -10,10 +10,13 @@ WHAT IS UNITS?
   units is a small unit conversion library for physical quantities.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/units/ units
 
-QUICK START:
-  import units
+1. Open PythonSTB and go to PipManager.
+2. Write `units` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
   # See Test_Units.py for full usage examples
 

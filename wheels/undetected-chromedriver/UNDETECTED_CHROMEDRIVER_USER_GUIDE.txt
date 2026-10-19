@@ -150,24 +150,15 @@ runs and the import succeeds.
 
 HOW TO INSTALL
 --------------
-Three runtime packages are declared and all three must be present:
+1. Open PythonSTB and go to PipManager.
+2. Write `undetected-chromedriver` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-    selenium>=4.9.0     the webdriver stack this package plugs into
-    requests            used to talk to the browser's debugging port
-    websockets          used to talk to the browser's debugging port
+   This package needs selenium, requests and websockets. PipManager brings them
+   in with it. If it ever reports one of them missing, install it the same way:
+   write its name in the box and press "Install".
 
-Install them, then the package:
-
-  1. PipManager -> Packages -> selenium -> Install
-  2. PipManager -> Packages -> requests -> Install
-  3. PipManager -> Packages -> websockets -> Install
-  4. PipManager -> Packages -> undetected-chromedriver -> Install
-  5. Run Test_UndetectedChromedriver.py from the Scripts/Tests folder
-
-selenium pulls in certifi, trio, trio-websocket, typing_extensions, urllib3 and
-PySocks; requests pulls in urllib3, certifi, idna and charset_normalizer.
-Every one of those publishes a single universal file that works on a phone and
-on an emulator, so nothing extra is required beyond the list above.
+   Then run Test_UndetectedChromedriver.py from the Scripts/Tests folder.
 
 
 HOW TO IMPORT

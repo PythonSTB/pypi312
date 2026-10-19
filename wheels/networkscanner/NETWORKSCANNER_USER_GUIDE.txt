@@ -50,6 +50,17 @@ installer will not fetch PythonToolsKit for you. Install it yourself, exactly
 like NetworkScanner. `scapy` is optional and can be skipped.
 
 
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `networkscanner` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 HOW TO IMPORT
 -------------
 The import name is `NetworkScanner` with a capital N and a capital S. It is

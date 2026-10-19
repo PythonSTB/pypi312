@@ -37,7 +37,6 @@ pydantic itself provides the Python API. pydantic_core does the heavy lifting.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install pydantic
 
 Quick smoke test:
     from pydantic import BaseModel
@@ -57,6 +56,17 @@ Quick smoke test:
         name: str
         age: int
         email: str = ""          # optional with default
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pydantic-core` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # Create instances
     u1 = User(name="Alice", age=30)

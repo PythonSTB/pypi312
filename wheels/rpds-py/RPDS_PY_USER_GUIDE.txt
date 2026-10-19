@@ -7,6 +7,17 @@
   Written for: Python 3.12 (RIMI build) on Android
   Version:     rpds-py 2026.6.3
   Installed:   /data/user/0/com.pythonstb.rimi/files/python/lib/python3.12/site-packages/
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `rpds-py` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 ================================================================================
 
 
@@ -37,7 +48,6 @@ original unchanged. This enables safe sharing across functions/threads.
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install rpds-py
 
 Quick smoke test:
     from rpds import Map

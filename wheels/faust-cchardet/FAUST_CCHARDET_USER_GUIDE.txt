@@ -22,26 +22,18 @@ The PyPI *distribution* is `faust-cchardet` (the faust-streaming maintained
 fork). The *import name was deliberately NOT renamed*, so your code is identical
 to what upstream cChardet expects:
 
-    pip install faust-cchardet     # -> distribution name
     import cchardet                # -> import name
 
 2. HOW TO INSTALL
 -----------------
-  * wheel: faust_cchardet-3.2.0-cp312-cp312-android_24_<arch>.whl
-  * pick the wheel that matches your device:
-        arm64_v8a  -> real phones (64-bit ARM)
-        x86_64     -> emulators (and 64-bit x86 devices)
-  * install through the app's PipManager (PipInstaller), NOT `adb shell pip`.
-  * nothing else comes along: zero dependencies, no extra package, no flags.
-  * IMPORTANT: if an older faust-cchardet is installed, UNINSTALL it first in
-    PipManager. Files left behind by a previous install can mask the new one.
-  * it targets the app's Python 3.12 interpreter; no other Python version is
-    required.
 
-Verify:
+1. Open PythonSTB and go to PipManager.
+2. Write `faust-cchardet` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-    import cchardet
-    print(cchardet.__version__)          # -> 3.2.0
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 3. HOW TO IMPORT
 ----------------

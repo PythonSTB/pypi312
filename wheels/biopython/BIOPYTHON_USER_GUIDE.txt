@@ -7,15 +7,15 @@ WHAT IT IS
   sequences, pairwise and multiple alignment, 3D structures, phylogenetics,
   motifs, restriction analysis. Lab-grade bioinformatics on device.
 
-FILES
-  biopython-1.87-10-cp312-cp312-android_24_arm64_v8a.whl  (real phones)
-  biopython-1.87-10-cp312-cp312-android_24_x86_64.whl    (emulators)
-  Test_Biopython.py  (device test, expect 13 PASS / 0 FAIL)
 
 INSTALL
-  1. pip install numpy (required dep).
-  2. Install the wheel matching your arch (normal install).
-  3. Run Tests/Test_Biopython.py.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `biopython` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 USAGE
   from Bio.Seq import Seq

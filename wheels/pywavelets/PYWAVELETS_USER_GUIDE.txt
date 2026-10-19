@@ -9,19 +9,16 @@ discrete and stationary wavelet transforms (1D, 2D, nD), wavelet packets,
 continuous wavelet transform (CWT), thresholding, and multilevel analysis.
 
 Provided wheels (C extensions, cross-compiled with NDK r26):
-  pywavelets-1.10.0-cp312-cp312-android_24_arm64_v8a.whl  (real ARM64 phones)
-  pywavelets-1.10.0-cp312-cp312-android_24_x86_64.whl     (x86_64 emulators)
 
 Installation
 ------------
-1. Install the numpy 2.5.2 Android wheel FIRST (from its own package
-   folder — do NOT look for numpy in the pywavelets folder):
-     numpy-2.5.2-cp312-cp312-android_24_<arch>.whl
-2. Install the matching pywavelets STANDALONE wheel:
-     pywavelets-1.10.0-cp312-cp312-android_24_<arch>.whl
-   pip resolves the `numpy<3,>=1.26.4` runtime dependency from the
-   already-installed numpy (both wheels share the same Python 3.12 ABI).
-3. Run Test_PyWavelets.py from the Scripts folder; expect ALL PASSED.
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pywavelets` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 Quick start
 -----------

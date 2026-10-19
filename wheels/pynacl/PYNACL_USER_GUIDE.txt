@@ -29,7 +29,6 @@ PyNaCl is a Python binding for libsodium, providing:
 --------------------------------------------------------------------------------
 
 Install (already done, but if you ever reinstall):
-    pip install pynacl
 
 Quick smoke test:
     from nacl.secret import SecretBox
@@ -50,6 +49,17 @@ Uses XSalsa20 stream cipher + Poly1305 MAC.
 
     from nacl.secret import SecretBox
     from nacl.utils import random
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `pynacl` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
     # Generate a random key
     key = random(SecretBox.KEY_SIZE)   # 32 bytes

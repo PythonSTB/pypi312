@@ -3,11 +3,7 @@
 ================================================================================
 
 Package: zope.interface 8.6
-Wheels:
-  zope_interface-8.6-cp312-cp312-android_24_arm64_v8a.whl  (real phones)
-  zope_interface-8.6-cp312-cp312-android_24_x86_64.whl     (emulators)
 Requires: CPython 3.12 on Android (API 24+). No runtime dependencies.
-Install:  pip install --no-deps <matching wheel for your device>
 
 1. WHAT IT DOES
 ---------------
@@ -20,6 +16,17 @@ libraries. This build cross-compiles its optional C optimization module
 (zope.interface._zope_interface_coptimizations) for Android; if the C
 module ever failed to load, the pure-Python implementation is used
 automatically.
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `zope-interface` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 2. HOW TO IMPORT
 ----------------

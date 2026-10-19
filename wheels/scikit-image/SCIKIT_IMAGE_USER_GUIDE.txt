@@ -12,6 +12,17 @@ TABLE OF CONTENTS
   6. Troubleshooting
 
 ================================================================================
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `scikit-image` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 1. OVERVIEW
 ================================================================================
 
@@ -21,20 +32,14 @@ Built for Android Python STB with Cython extensions compiled via meson.
 Version:    0.24.x (latest 0.x series)
 Modules:    38 submodules compiled into wheel
 Extensions: Cython (.so) compiled with norelro + 16KB page alignment
-Deps:       numpy (required), scipy (optional), lazy_loader, tifffile
 Size:       ~25-35 MB wheel (all extensions)
 
 ================================================================================
 2. INSTALLATION
 ================================================================================
 
-  pip install scikit_image-<version>-cp312-cp312-linux_aarch64.whl
 
 Dependencies must be installed first:
-  pip install numpy-<version>-cp312-cp312-linux_aarch64.whl
-  pip install scipy-<version>-cp312-cp312-linux_aarch64.whl  (optional)
-  pip install lazy_loader-<version>-py3-none-any.whl
-  pip install tifffile-<version>-py3-none-any.whl
 
 After install, verify:
   python -c "import skimage; print(skimage.__version__)"
@@ -162,11 +167,9 @@ After install, verify:
     -> Reinstall wheel. Shared extensions may be missing.
 
   ERROR: "No module named 'scipy'"
-    -> Install scipy wheel: pip install scipy-<ver>-cp312-cp312-linux_aarch64.whl
     -> scikit-image gracefully degrades without scipy for most functions
 
   ERROR: "No module named 'skimage.io._plugins.pil'"
-    -> Install Pillow: pip install Pillow-<ver>-py3-none-any.whl
 
   ERROR: ImportError with .so files
     -> Check that the wheel was built for aarch64-linux

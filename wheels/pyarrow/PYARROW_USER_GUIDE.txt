@@ -39,20 +39,13 @@ Arrow is the foundation behind many modern data tools:
 --------------------------------------------------------------------------------
 
 Install:
-    pip install pyarrow-25.0.1-cp312-cp312-android_24_x86_64.whl
-        or:  pyarrow-25.0.1-cp312-cp312-android_24_arm64_v8a.whl
 
-Quick smoke test:
-    import pyarrow as pa
-    a = pa.array([1, 2, 3])
-    print(a)                       # [<pyarrow.Int64Scalar: 1>, ...]
-    print("version:", pa.__version__)
-    print("cpp:", pa.cpp_version)
+1. Open PythonSTB and go to PipManager.
+2. Write `pyarrow` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-Expected output:
-    [1, 2, 3]
-    version: 25.0.1
-    cpp: 25.0.1
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
 
 --------------------------------------------------------------------------------

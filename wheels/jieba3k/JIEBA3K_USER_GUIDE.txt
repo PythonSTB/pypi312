@@ -12,16 +12,14 @@ WHAT IS JIEBA3K?
   Markov model, and also handles mixed English/Chinese input.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/jieba3k/ jieba3k
 
-QUICK START:
-  import jieba
-  jieba.setLogLevel(60)          # silence the logging on import
+1. Open PythonSTB and go to PipManager.
+2. Write `jieba3k` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-  list(jieba.cut("我来到北京清华大学"))          # default mode
-  list(jieba.cut("小明硕士毕业于中国科学院计算所", cut_all=True))  # full mode
-  list(jieba.cut_for_search("小明硕士毕业于中国科学院计算所"))      # search mode
-  list(jieba.cut("hello world python programming"))   # English works too
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 FEATURES:
   - cut() default / cut_all (full) modes

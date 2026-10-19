@@ -10,16 +10,14 @@ Pure Python AES implementation. Provides AES encryption/decryption
 without requiring C extensions.
 
 INSTALL:
-pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/pyaes/ pyaes
 
-QUICK START:
-import pyaes
+1. Open PythonSTB and go to PipManager.
+2. Write `pyaes` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-key = b'sixteen byte key'
-aes = pyaes.AESModeOfOperationECB(key)
-ciphertext = aes.encrypt(plaintext)
-aes = pyaes.AESModeOfOperationECB(key)
-plaintext = aes.decrypt(ciphertext)
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 MODES SUPPORTED:
 - ECB (Electronic Codebook)

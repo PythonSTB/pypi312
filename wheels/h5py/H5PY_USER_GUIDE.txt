@@ -9,9 +9,18 @@ high-level API (File, Group, Dataset, attrs) are included, plus the bundled
 test suite (h5py.tests).
 
 WHEELS (install exactly one, matching your device ABI)
-  h5py-3.16.0-cp312-cp312-android_24_x86_64.whl    (emulators)
-  h5py-3.16.0-cp312-cp312-android_24_arm64_v8a.whl (real phones)
 Requires: numpy>=1.21.2 (use the matching NATIVE numpy 2.5.2 wheel).
+
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `h5py` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 WHAT IS VENDORED
   h5py/libhdf5.so + h5py/libhdf5_hl.so — the HDF5 1.14.6 runtime built from

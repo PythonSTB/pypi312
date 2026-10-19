@@ -12,6 +12,17 @@ TABLE OF CONTENTS
   6. Troubleshooting
 
 ================================================================================
+HOW TO INSTALL
+--------------
+
+1. Open PythonSTB and go to PipManager.
+2. Write `uvloop` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
+
 1. OVERVIEW
 ================================================================================
 
@@ -29,7 +40,6 @@ Performance:    2-4x faster than asyncio default loop
 2. INSTALLATION
 ================================================================================
 
-  pip install uvloop-<version>-cp312-cp312-linux_aarch64.whl
 
 No dependencies required.
 
@@ -170,7 +180,6 @@ After install, verify:
 ================================================================================
 
   ERROR: "No module named 'uvloop'"
-    -> Install uvloop wheel: pip install uvloop-<ver>-cp312-cp312-linux_aarch64.whl
 
   ERROR: "loop.cpython-312-aarch64-linux-gnu.so not found"
     -> Wheel may not have been built for aarch64
@@ -208,7 +217,6 @@ After install, verify:
     - Test thoroughly before deploying
 
   STORAGE:
-    - Wheel: ~1-2 MB
     - Installed: ~3-5 MB (including libuv.a)
     - Very lightweight
 

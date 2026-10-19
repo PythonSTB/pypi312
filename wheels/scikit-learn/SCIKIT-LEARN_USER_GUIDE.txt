@@ -14,16 +14,14 @@ android_24_arm64_v8a, 16KB page, NoRELRO, single libc++_shared.so).
 
 Installation
 ------------
-Via PipManager in app or via Install_WHEELS_to_DEVICE.ps1 (option 1 ALL or 2 single):
-  pip install scikit_learn-1.7.1-cp312-cp312-android_24_x86_64.whl
 
-Requires at runtime (all in WHEELS, pure+native):
-  numpy>=1.22.0 (6.4M android_24_x86_64, 16KB)
-  scipy>=1.8.0 (31M android_24_x86_64, 16KB, no C: RUNPATH)
-  joblib>=1.2.0 (0.29M pure)
-  threadpoolctl>=3.1.0 (0.02M pure)
+1. Open PythonSTB and go to PipManager.
+2. Write `scikit-learn` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-No extra build deps needed at runtime (cython, meson-python only for building).
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
 Quick Start (Android)
 ---------------------
@@ -66,7 +64,6 @@ API Gotchas (Android)
 - All 69 Cython extensions are 16KB page aligned (LOAD 0x4000, no GNU_RELRO,
   NEEDED libc++_shared.so only, no C: RUNPATH). Verified via llvm-readelf.
 - sklearn imports numpy/scipy/joblib/threadpoolctl — ensure those wheels
-  are installed first (Install_WHEELS_to_DEVICE.ps1 does it in sorted order).
 - No tkinter/matplotlib required for core; plotting via matplotlib is optional
   (extra, not needed for ML).
 - For XGBoost sklearn interface (XGBRegressor/XGBClassifier), sklearn must be

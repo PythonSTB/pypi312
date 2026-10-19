@@ -15,13 +15,14 @@ BUNDLED DEPENDENCIES (all inside the wheel):
   - pyasn1 0.6.4   : ASN.1 parsing for RSA keys
 
 INSTALLATION:
-  Install the single wheel file via PipManager:
-  /sdcard/Download/telethon-1.44.0-py3-none-any.whl
 
-  No other packages needed. Everything is bundled.
+1. Open PythonSTB and go to PipManager.
+2. Write `telethon-stb` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
 
-QUICK START:
-  from telethon import TelegramClient
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
+
 
   # You need API credentials from https://my.telegram.org
   api_id = 12345
@@ -69,7 +70,7 @@ ANDROID NOTES:
   - First run requires interactive login (enter phone number + code)
   - Two-factor authentication is supported
   - Use asyncio.run() for async code in the REPL
-  - All deps (pyaes, rsa, pyasn1) are bundled - no pip install needed
+  - All deps (pyaes, rsa, pyasn1) are bundled - nothing else to install
 
 TESTED FEATURES:
   - Import telethon

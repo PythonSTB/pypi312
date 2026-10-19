@@ -12,17 +12,13 @@ WHAT IS YARL?
   to build derived URLs. It is the URL library used by aiohttp.
 
 INSTALL:
-  pip install --extra-index-url https://pythonstb.s.gy/wheels312/ --extra-index-url https://pypi.org/simple/ --extra-index-url https://chaquo.com/pypi-13.1/simple/ --find-links https://pythonstb.s.gy/wheels312/yarl/ yarl
 
-QUICK START:
-  from yarl import URL
-  u = URL("https://user:pass@example.com:8080/path/x?q=1&q=2#frag")
-  u.scheme     # 'https'
-  u.host       # 'example.com'
-  u.port       # 8080
-  u.path       # '/path/x'
-  u.query      # <MultiDictProxy> q -> ['1','2']
-  u.fragment   # 'frag'
+1. Open PythonSTB and go to PipManager.
+2. Write `yarl` in the box and press "Install".
+3. Wait for the install to finish. Done and ready to use it.
+
+   If PipManager ever reports that something else is missing, install
+   it the same way: write its name in the box and press "Install".
 
   # Immutable chainable builders:
   u.with_path("/b").with_query(x=1).with_fragment("f").host
