@@ -76,6 +76,8 @@ ANDROID RUNTIME NOTES
 - The request engine is already bundled inside the package, so the very first
   request works straight away. There is no separate download step, no extra
   setup and nothing to unpack.
+- If you ever see the message that the native engine is missing, the
+  installation is incomplete. Uninstall hrequests and install it again.
 - The HTTP engine runs on greenlets, so many requests can be in flight at once
   without extra threads.
 - The headless-browser features (JavaScript rendering, screenshots, anti-detect

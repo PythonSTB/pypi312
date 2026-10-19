@@ -120,7 +120,7 @@ try:
         "aarch64": "arm64", "arm64": "arm64",
         "x86_64": "amd64", "amd64": "amd64",
     }
-    _want = "hrequests-cgo-3.1-linux-%s.so" % _arch_map.get(_machine, "?")
+    _want = "hrequests-cgo-3.1-android-%s.so" % _arch_map.get(_machine, "?")
     _bin = _cffi.root_dir / "bin"
 
     chk("engine folder exists inside the package", _bin.is_dir(), str(_bin))
@@ -131,6 +131,16 @@ try:
         ", ".join(_found) if _found else "none found")
     chk("bundled engine is the build for this device (%s)" % _want,
         _found == [_want], ", ".join(_found) if _found else "none found")
+
+    # the package must never reach out for a desktop build
+    _cffi_src = open(_cffi.__file__, encoding="utf-8", errors="replace").read()
+    chk("no runtime download of the engine", "download_library" not in _cffi_src
+        and "api.github.com" not in _cffi_src)
+    chk("engine loader is Android-only", "android-" in _cffi_src
+        and "darwin" not in _cffi_src and "windows-4.0" not in _cffi_src)
+    chk("only arm64 and x86_64 are supported", "'386'" not in _cffi_src
+        and "riscv64" not in _cffi_src and "s390x" not in _cffi_src
+        and "ppc64le" not in _cffi_src)
 
     _so = _bin / _want
     if _so.is_file():
