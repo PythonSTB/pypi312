@@ -21,25 +21,43 @@ def main():
     print("=" * 60)
 
     # ---- Test 1: C extension (_parser) import + offline parse ----
+    # The C extension HTTPResponseParser is a BASE class: feed() calls the
+    # python callbacks _on_message_begin / _on_status / _on_body / ...
+    # geventhttpclient.response.HTTPResponse is the subclass that implements them,
+    # so that is the class a real response uses.
     tname = "C extension _parser imports and parses an HTTP response"
     try:
         from geventhttpclient import _parser
-        p = _parser.HTTPResponseParser()
-        resp = (
-            b"HTTP/1.1 200 OK\r\n"
-            b"Content-Type: text/plain\r\n"
-            b"Content-Length: 5\r\n"
-            b"\r\n"
-            b"hello"
-        )
-        p.feed(resp)
-        code = p.get_code()
-        ver = p.get_http_version()
-        ka = p.should_keep_alive()
-        if code == 200 and ver == "HTTP/1.1" and ka is True:
-            report(tname, "PASS", "code={} version={} keep_alive={}".format(code, ver, ka))
+        from geventhttpclient.response import HTTPResponse
+
+        # the C extension itself exposes these
+        methods = ("feed", "get_code", "get_http_version",
+                   "get_remaining_content_length", "should_keep_alive",
+                   "parser_failed")
+        have = [m for m in methods if hasattr(_parser.HTTPResponseParser, m)]
+        if len(have) != len(methods):
+            report(tname, "FAIL", "C extension is missing %s"
+                   % (", ".join(m for m in methods if m not in have)))
         else:
-            report(tname, "FAIL", "code={} version={} keep_alive={}".format(code, ver, ka))
+            resp = (
+                b"HTTP/1.1 200 OK\r\n"
+                b"Content-Type: text/plain\r\n"
+                b"Content-Length: 5\r\n"
+                b"\r\n"
+                b"hello"
+            )
+            r = HTTPResponse()
+            r.feed(resp)
+            code = r.status_code
+            ver = r.get_http_version()
+            ka = r.should_keep_alive()
+            body = bytes(r._body_buffer)
+            if code == 200 and ver == "HTTP/1.1" and ka is True and body == b"hello":
+                report(tname, "PASS", "code={} version={} keep_alive={} body={!r}"
+                       .format(code, ver, ka, body))
+            else:
+                report(tname, "FAIL", "code={} version={} keep_alive={} body={!r}"
+                       .format(code, ver, ka, body))
     except Exception as e:  # noqa: BLE001
         report(tname, "FAIL", repr(e))
 
