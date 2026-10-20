@@ -91,6 +91,22 @@ try:
 except Exception as e:
     chk("quickjs importable", False, "EXC: " + str(e))
 
+section("0b. the native build")
+try:
+    path = getattr(pythonstb_scrape, "__file__", "") or ""
+    chk("module is a compiled binary", path.endswith((".so", ".pyd")),
+        os.path.basename(path) or "no file")
+    folder = os.path.dirname(os.path.abspath(path))
+    leaked = [n for n in os.listdir(folder) if n.endswith(".py")] if folder else []
+    chk("no plain source next to the module", not leaked, ",".join(leaked) or "none")
+    chk("the api submodule still resolves", hasattr(pythonstb_scrape, "api"))
+    chk("__all__ is the public list",
+        sorted(pythonstb_scrape.__all__) ==
+        ["ScrapeResult", "extract_text", "fetch", "fetch_render", "render"],
+        ",".join(pythonstb_scrape.__all__))
+except Exception as e:
+    chk("native build", False, "EXC: " + str(e))
+
 section("1. render() on a page you already have")
 try:
     out = render('<html><head><title>T</title></head><body><p id="x">old</p>'
