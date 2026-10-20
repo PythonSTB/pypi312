@@ -4,9 +4,9 @@
 
 WHAT THIS PACKAGE DOES
 ----------------------
-async-class gives you AsyncObject, a small helper that runs a piece of work in
-the background and lets you wait for it, stop it, or check whether it is still
-running. It keeps the bookkeeping tidy so you do not have to write it yourself.
+async-class gives you AsyncObject, a helper that runs work in the background
+for you. You create it, await it to start it, and close it when you are done.
+It keeps the bookkeeping tidy so you do not have to write it yourself.
 
 It is a dependency of hrequests, so you normally get it installed together
 with it.
@@ -19,21 +19,40 @@ HOW TO INSTALL
 
 HOW TO USE
 ----------
+    import asyncio
     from async_class import AsyncObject
 
-    worker = AsyncObject()
-    worker.start()
-    # ... the work happens in the background ...
-    worker.stop()
+    class Worker(AsyncObject):
+        async def __ainit__(self, name):
+            self.name = name
 
-    print(worker.started)   # was it started?
-    print(worker.stopped)   # has it finished?
+        async def run(self):
+            await asyncio.sleep(1)
+            return "finished " + self.name
+
+    async def main():
+        worker = await Worker("job-1")     # awaiting starts it
+        print(await worker.run())
+        await worker.close()                 # tidy up
+
+    asyncio.run(main())
 
 API NOTES AND GOTCHAS
 ---------------------
-- `AsyncObject()` creates the object; nothing runs until you call `start()`.
-- `started` tells you whether it was started, `stopped` whether it has finished.
-- `stop()` asks the work to finish; wait for it before you continue.
+- `await worker` starts the object and calls its `__ainit__` method. Until then
+  the object does nothing.
+- `worker.is_closed` tells you whether it has been closed.
+- `worker.create_task(coro)` runs a coroutine in the background and hands you
+  the task, so you can await it.
+- `worker.create_future()` gives you a future to complete yourself.
+- Always `await worker.close()` when you are finished. An object that is started
+  but never closed leaves background work running.
+- The `@task` decorator runs a coroutine method on the background store and
+  returns an awaitable.
+- `async_class.link(child, parent)` makes the child close together with the
+  parent, so you only have to close the parent.
+- The older classes are still there: `AsyncClass`, `AsyncClassBase` and
+  `TaskStore` behave exactly as they always have.
 
 ANDROID RUNTIME NOTES
 ---------------------
@@ -46,9 +65,14 @@ Test_AsyncClass runs from the PythonSTB Scripts/Tests folder and prints
 [PASS], [FAIL] or [SKIP] for each check, then a summary line.
 
 - the package imports
-- AsyncObject is available
-- an AsyncObject can be created
-- it exposes start, stop, started and stopped
+- the whole public surface is present
+- awaiting an object starts it and runs its init
+- a coroutine method works, and the object reports itself as not closed
+- create_task and create_future work
+- the task decorator works
+- link ties two objects together
+- close marks the object closed
+- the older TaskStore still works with no arguments
 
 None of these checks need an internet connection.
 
