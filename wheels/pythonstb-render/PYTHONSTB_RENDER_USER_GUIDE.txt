@@ -92,6 +92,8 @@ API NOTES AND GOTCHAS
   measurements are always zero, and images, video, canvas and fonts are not
   loaded. The result is the markup after the scripts ran, which is what
   scraping usually needs.
+* The package can also be imported as a plain module: `import pythonstb_render`
+  gives you the same names.
 
 ANDROID RUNTIME NOTES
 ---------------------
@@ -99,6 +101,9 @@ ANDROID RUNTIME NOTES
 * The page engine is a separate package. If the app reports that something
   is missing when you install `pythonstb_render`, install that package the
   same way and try again.
+* This build is one compiled module. Nothing is read from disk when it is
+  imported, the page-to-document conversion runs in native code, and a page
+  with a few hundred elements renders several times faster than before.
 * A page that waits for an API answer needs a `wait_ms` that covers the
   answer time, otherwise the render stops before the answer arrives.
 * The renderer keeps the page in memory while it works. Very large pages
@@ -110,6 +115,11 @@ WHAT THE TEST SCRIPT COVERS
 * the package imports and exposes `render_html`, `render_url` and
   `RenderResult`
 * the page engine is available
+* the native engine is present and reports itself
+* the package is a compiled module, not a folder of source files
+* no plain source file sits next to the module
+* the page script runtime is delivered from inside the module
+* a 400 element page renders and the time is printed
 * HTML is parsed into a document tree
 * a script that replaces the body content is applied
 * a script that creates an element and appends it is applied
