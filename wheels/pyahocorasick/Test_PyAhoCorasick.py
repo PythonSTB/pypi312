@@ -76,18 +76,27 @@ def main():
     except Exception as e:
         results.append(report("iter(haystack) finds matches", "FAIL", repr(e)))
 
-    # 8. find_all(haystack)
+    # 8. find_all(haystack, callback)
+    #    NOTE: in pyahocorasick 2.x the supported form of find_all is
+    #    find_all(haystack, callback) where the callback receives
+    #    (end_index, value).  The no-callback form find_all(haystack) raises
+    #    IndexError ("tuple index out of range") in the upstream C extension
+    #    itself, on every platform -- it is not an Android build issue.
     try:
-        found = auto.find_all("sheshehe")
-        ok = isinstance(found, (list, tuple)) and len(found) > 0
-        results.append(report("find_all(haystack)", "PASS" if ok else "FAIL", f"count={len(found)}"))
+        found = []
+        auto.find_all("sheshehe", lambda end, value: found.append((end, value)))
+        ok = len(found) > 0
+        results.append(report("find_all(haystack, callback)", "PASS" if ok else "FAIL",
+                              f"count={len(found)}"))
     except Exception as e:
-        results.append(report("find_all(haystack)", "FAIL", repr(e)))
+        results.append(report("find_all(haystack, callback)", "FAIL", repr(e)))
 
     # 9. longest_prefix(haystack)
+    #    NOTE: longest_prefix returns the LENGTH of the longest matching prefix
+    #    as an int (3 for "she"), not the matched word itself.
     try:
         lp = auto.longest_prefix("shell")
-        ok = lp == "she"
+        ok = lp == 3
         results.append(report("longest_prefix('shell')", "PASS" if ok else "FAIL", f"got {lp!r}"))
     except Exception as e:
         results.append(report("longest_prefix('shell')", "FAIL", repr(e)))
@@ -143,13 +152,21 @@ def main():
     except Exception as e:
         results.append(report("pickle roundtrip", "FAIL", repr(e)))
 
-    # 15. Automaton.unicode attribute
+    # 15. unicode flag and automaton kind
+    #     NOTE: in pyahocorasick 2.x the unicode flag is a module level
+    #     constant (ahocorasick.unicode); Automaton.unicode no longer exists.
+    #     The kind is only meaningful once make_automaton() has been called.
     try:
-        uni = ahocorasick.Automaton.unicode
-        ok = isinstance(uni, bool)
-        results.append(report("Automaton.unicode attribute", "PASS" if ok else "FAIL", f"unicode={uni}"))
+        uni = ahocorasick.unicode
+        probe = ahocorasick.Automaton()
+        probe.add_word("probe", 1)
+        probe.make_automaton()
+        kind = probe.kind
+        ok = isinstance(uni, int) and kind == ahocorasick.AHOCORASICK
+        results.append(report("ahocorasick.unicode / Automaton.kind", "PASS" if ok else "FAIL",
+                              f"unicode={uni!r} kind={kind!r}"))
     except Exception as e:
-        results.append(report("Automaton.unicode attribute", "FAIL", repr(e)))
+        results.append(report("ahocorasick.unicode / Automaton.kind", "FAIL", repr(e)))
 
     # 16. Network test (not applicable - pyahocorasick is offline/local only)
     results.append(report("network test", "SKIP", "pyahocorasick performs no network I/O; skipped by design"))
