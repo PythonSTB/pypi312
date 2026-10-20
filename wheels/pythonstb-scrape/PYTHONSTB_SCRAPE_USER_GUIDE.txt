@@ -66,6 +66,9 @@ ANDROID RUNTIME NOTES
 ---------------------
 - Everything runs inside the app. No browser, no other app and no extra service
   has to be running.
+- The package is one compiled module. Nothing is read from disk when it is
+  imported, and the result object is built without the overhead of the
+  interpreter.
 - JavaScript runs in a small engine, so there is no canvas, no WebGL and no
   fonts. Pages that need those will not render fully.
 - A network connection is required to fetch a page.
