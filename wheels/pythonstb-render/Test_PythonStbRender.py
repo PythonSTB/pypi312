@@ -67,6 +67,60 @@ def _api():
 check("public API", _api)
 
 
+def _dom_node_methods():
+    """Every node must be able to take children, like in a real browser.
+
+    A document fragment that cannot hold children breaks every library that
+    builds one first, jQuery among them.
+    """
+    from pythonstb_render import render_html
+
+    html = ("<html><body><div id='host'></div>"
+            "<script>"
+            "var f = document.createDocumentFragment();"
+            "var d = document.createElement('span');"
+            "d.setAttribute('data-x', '1');"
+            "f.appendChild(d);"
+            "document.getElementById('host').appendChild(f);"
+            "</script></body></html>")
+    result = render_html(html, base_url="https://example.test/p", wait_ms=500,
+                         fetcher=lambda url: "<html></html>")
+    assert result.scripts_run == 1, result.scripts_run
+    assert not result.errors, result.errors
+    assert "data-x" in result.html, result.html[:200]
+    return "a fragment can take children and the node lands in the page"
+
+
+check("document fragments can take children", _dom_node_methods)
+
+
+def _dom_surface():
+    """The node and document surface a page library expects."""
+    from pythonstb_render import render_html
+
+    html = ("<html><body><script>"
+            "var names = ['appendChild','insertBefore','removeChild','replaceChild'];"
+            "var frag = document.createDocumentFragment();"
+            "var el = document.createElement('div');"
+            "for (var i = 0; i < names.length; i++) {"
+            "  if (typeof frag[names[i]] !== 'function') {"
+            "    throw new Error('missing on a node: ' + names[i]);"
+            "  }"
+            "}"
+            "if (typeof document.getElementsByName !== 'function') {"
+            "  throw new Error('missing on the document: getElementsByName');"
+            "}"
+            "</script></body></html>")
+    result = render_html(html, base_url="https://example.test/p", wait_ms=500,
+                         fetcher=lambda url: "<html></html>")
+    assert not result.errors, result.errors
+    return "the node and document surface is complete"
+
+
+check("dom surface for page libraries", _dom_surface)
+
+
+
 def _engine():
     import quickjs
 

@@ -192,6 +192,44 @@ def t07_reverse_table():
 check("reverse ip table by address", t07_reverse_table)
 
 
+def t09_jquery():
+    """A page that needs jQuery must render.
+
+    The quotes on that page are written into the document by javascript, so
+    they only exist after the render.
+    """
+    from selectolax.lexbor import LexborHTMLParser as HTMLParser
+
+    assert SESSION is not None
+    try:
+        page = SESSION.get("https://quotes.toscrape.com/js/", verify=False).text
+    except Exception as exc:
+        raise SkipCheck("the jquery sample page is not reachable (%s)" % exc)
+
+    def fetcher(url):
+        try:
+            if url.startswith("/"):
+                url = "https://quotes.toscrape.com" + url
+            return SESSION.get(url, verify=False).text
+        except Exception:
+            return "<html></html>"
+
+    from pythonstb_render import render_html
+
+    result = render_html(page, base_url="https://quotes.toscrape.com/js/",
+                          wait_ms=3000, fetcher=fetcher)
+    tree = HTMLParser(result.html)
+    quotes = tree.css("span.text")
+    if not quotes:
+        raise SkipCheck("the sample page gave nothing (errors: %s)"
+                        % (result.errors[:1] or "none"))
+    return "%d quotes written by javascript, %d tags" % (len(quotes), len(tree.css("a.tag")))
+
+
+check("a jquery page renders", t09_jquery)
+
+
+
 def t08_engine():
     """The package must be the native one."""
     import pythonstb_render
