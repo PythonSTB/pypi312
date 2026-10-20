@@ -11,6 +11,7 @@ Sections:
   6. async_request (asyncio)
   7. TLS fingerprint check (browser impersonation)
   8. redirect + status handling
+  9. render() fallback (pythonstb_render) - offline, local page
 
 Every URL used here was pre-probed and confirmed live (HTTP 200).
 Network sections SKIP explicitly if the device has no route - never a fake PASS.
@@ -478,6 +479,133 @@ else:
         chk("brotli auto-decoded", br.json() is not None)
     except Exception as e:
         chk("content-encoding decode", False, "EXC: " + str(e))
+
+# ================================================================== 9
+section("9. render() fallback (pythonstb_render)")
+
+# On Android there is no browser engine, so render() uses the built-in
+# JavaScript engine. The checks below use a LOCAL page with an inline script,
+# so they need no network at all.
+LOCAL_PAGE = """<!DOCTYPE html>
+<html>
+<head><title>hrequests render test</title></head>
+<body>
+<div id="target">before</div>
+<script>
+  document.getElementById('target').innerHTML = 'JS-RENDERED-' + (1 + 1);
+  document.body.setAttribute('data-js', 'yes');
+</script>
+</body>
+</html>
+"""
+
+
+def writable_dir():
+    """Find a writable directory for the local test page."""
+    for candidate in (os.environ.get("TMPDIR"), "/tmp", os.path.expanduser("~")):
+        if not candidate:
+            continue
+        try:
+            path = os.path.join(candidate, "hreq_render_test")
+            os.makedirs(path, exist_ok=True)
+            probe = os.path.join(path, "probe.tmp")
+            with open(probe, "w") as fh:
+                fh.write("x")
+            os.remove(probe)
+            return path
+        except Exception:
+            continue
+    return None
+
+
+try:
+    import pythonstb_render
+
+    chk("import pythonstb_render", True,
+        getattr(pythonstb_render, "__version__", "?"))
+except ImportError as e:
+    pythonstb_render = None
+    skip("render() fallback (pythonstb_render)",
+         "pythonstb_render is not installed: %s" % e)
+
+if pythonstb_render is not None:
+    tmpdir = writable_dir()
+    if tmpdir is None:
+        skip("render() fallback (pythonstb_render)", "no writable temp directory")
+    else:
+        page = os.path.join(tmpdir, "page.html")
+        with open(page, "w", encoding="utf-8") as fh:
+            fh.write(LOCAL_PAGE)
+        page_url = "file:///" + os.path.abspath(page).replace("\\", "/").lstrip("/")
+
+        # the engine on its own
+        try:
+            result = pythonstb_render.render_html(
+                LOCAL_PAGE, base_url=page_url, wait_ms=500
+            )
+            chk("render_html on a local page applies the inline script",
+                "JS-RENDERED-2" in (result.html or ""),
+                (result.html or "")[:90].replace("\n", " "))
+        except Exception as e:
+            chk("render_html on a local page applies the inline script", False,
+                "EXC: " + str(e))
+
+        # the module level render()
+        try:
+            rendered = hrequests.browser.render(url=page_url)
+            chk("hrequests render() returns a Response",
+                isinstance(rendered, hrequests.Response), type(rendered).__name__)
+            chk("hrequests render() applies the inline script",
+                "JS-RENDERED-2" in (rendered.text or ""),
+                (rendered.text or "")[:90].replace("\n", " "))
+            chk("hrequests render() keeps the status code",
+                rendered.status_code == 200, str(rendered.status_code))
+            chk("hrequests render() exposes the html parser",
+                rendered.html is not None)
+        except Exception as e:
+            chk("hrequests render()", False, "EXC: " + str(e))
+
+        # Response.render()
+        try:
+            from hrequests.cookies import RequestsCookieJar
+            from hrequests.response import Response
+            from hrequests.toolbelt import CaseInsensitiveDict
+
+            resp = Response(
+                url=page_url,
+                status_code=200,
+                headers=CaseInsensitiveDict({"Content-Type": "text/html; charset=utf-8"}),
+                cookies=RequestsCookieJar(),
+                raw=LOCAL_PAGE.encode("utf-8"),
+            )
+            out = resp.render()
+            chk("Response.render() returns a Response",
+                isinstance(out, hrequests.Response), type(out).__name__)
+            chk("Response.render() uses the fallback and returns the mutated HTML",
+                "JS-RENDERED-2" in (out.text or ""),
+                (out.text or "")[:90].replace("\n", " "))
+            chk("Response.render() keeps the status code",
+                out.status_code == 200, str(out.status_code))
+            chk("Response.render() keeps the headers",
+                out.headers.get("Content-Type") == "text/html; charset=utf-8")
+        except Exception as e:
+            chk("Response.render()", False, "EXC: " + str(e))
+
+        # the network variant
+        if not ONLINE:
+            skip("render() of a live page", "device has no working network route")
+        else:
+            try:
+                live = hrequests.get("https://example.com/", timeout=30)
+                live_rendered = live.render()
+                chk("render() of a live page returns a Response",
+                    isinstance(live_rendered, hrequests.Response),
+                    type(live_rendered).__name__)
+                chk("render() of a live page returns the page",
+                    len(live_rendered.text or "") > 0,
+                    "%d chars" % len(live_rendered.text or ""))
+            except Exception as e:
+                chk("render() of a live page", False, "EXC: " + str(e))
 
 # ================================================================== summary
 print()
