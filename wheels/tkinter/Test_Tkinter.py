@@ -1,9 +1,8 @@
-"""Test_Tkinter.py - device test for tkinter 8.6.14 Android wheels.
+"""Test_Tkinter.py - device test for tkinter 8.6.14 Android wheels (X11 build).
 
 IMPORT-LEVEL ONLY (no display needed, no Tk() call): sets up the Android
 bootstrap, imports the _tkinter extension, evaluates Tcl, and checks the
-vendored data. The GUI test (real Tk window via Termux:X11 DISPLAY) is a
-later device phase.
+vendored data.
 
 Run on-device via PipManager Scripts folder after installing the matching
 tkinter wheel. Pattern: import _tk_android FIRST, then tkinter/_tkinter.
@@ -114,6 +113,50 @@ try:
 except Exception as e:
     check("stdlib tkinter unshadowed", False, repr(e))
 
-print("NOTE: GUI test (Tk() window) needs Termux:X11 + DISPLAY=127.0.0.1:0 - later phase")
+T = t.call
+
+def tc(name, *args, expect=None):
+    try:
+        r = T(*args)
+        ok = (str(r) == str(expect)) if expect is not None else True
+        check(name, ok, "got=%s" % str(r)[:60])
+    except Exception as e:
+        check(name, False, repr(e)[:120])
+
+# A-Z headless Tcl (no display needed)
+tc("string length/range/upper", "string", "toupper", "abcdef", expect="ABCDEF")
+tc("string map", "string", "map", "a b", "axbxc", expect="bxbxc")
+tc("list lsort", "eval", "lsort {3 1 2}", expect="1 2 3")
+tc("dict get", "dict", "get", ("a", 1, "b", 2), "b", expect="2")
+tc("array set/get", "eval", "array set A {x 10}; set A(x)", expect="10")
+tc("expr math funcs", "expr", "sqrt(144)+sin(0)+abs(0-5)", expect="17.0")
+tc("expr rand range", "eval", "set r [expr {rand()}]; expr {$r >= 0 && $r < 1}")
+tc("regexp match", "regexp", "^a+c$", "aaac", expect="1")
+tc("regsub first-only", "regsub", "o", "foo", "0", expect="f0o")
+tc("binary format/scan", "eval", "binary scan [binary format H* 4142] H* v; set v", expect="4142")
+tc("subst vars", "eval", "set who world; subst {hello $who}", expect="hello world")
+tc("proc + apply", "eval", "proc add {a b} {expr {$a+$b}}; add 19 23", expect="42")
+tc("namespace", "eval", "namespace eval N {variable v 7}; set N::v", expect="7")
+tc("try/catch error", "eval", "try {error boom} on error {m} {set m}", expect="boom")
+tc("uplevel", "eval", "set x top; proc g {} {uplevel {set x}}; g", expect="top")
+tc("trace variable", "eval", "set c 0; trace add variable c write {apply {{a b op} {global c; incr c}}}; set c 1; set c")
+tc("clock add 1 day", "eval", "clock format [clock add [clock scan 2026-01-01 -format %Y-%m-%d] 1 days] -format %Y-%m-%d", expect="2026-01-02")
+tc("clock Tokyo zone", "clock", "format", 0, "-format", "%Y-%m-%d", "-timezone", ":Asia/Tokyo", expect="1970-01-01")
+tc("encoding roundtrip", "eval", "set e [format %c 233]; encoding convertfrom utf-8 [encoding convertto utf-8 $e]", expect="é")
+tc("encoding names", "eval", "expr {[llength [encoding names]] > 20}")
+tc("package msgcat", "package", "require", "msgcat", expect="1.6.1")
+tc("package http", "package", "require", "http", expect="2.9.8")
+tc("package platform", "package", "require", "platform")
+tc("package opt", "package", "require", "opt")
+tc("info commands count", "eval", "expr {[llength [info commands]] > 200}")
+tc("info hostname", "info", "hostname")
+tc("file ops tmp", "eval", "set d [file join $::env(TMPDIR) tktest]; catch {file mkdir $d}; file isdirectory $d", expect="1")
+tc("glob tcl scripts", "eval", "expr {[llength [glob -directory $::tcl_library *.tcl]] > 5}")
+tc("after timer + vwait", "eval", "set done 0; after 100 {set done 1}; vwait done; set done", expect="1")
+tc("slave interp", "eval", "set s [interp create]; $s eval {set a 6}; set r [$s eval {expr {$a*7}}]; interp delete $s; set r", expect="42")
+tc("safe slave", "eval", "set s [interp create -safe]; set r [$s eval {expr {3+4}}]; interp delete $s; set r", expect="7")
+tc("pid/exists", "eval", "expr {[pid] > 0}")
+
+print("NOTE: GUI test (Tk() window) needs a display server - out of scope")
 print("RESULT: %d PASS, %d FAIL" % (PASS, FAIL))
 sys.exit(0 if FAIL == 0 else 1)

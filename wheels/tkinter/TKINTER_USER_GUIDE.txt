@@ -13,6 +13,8 @@ the Tcl/Tk script libraries (incl. tzdata for the `clock` command), a
 pruned X11 locale set, and a 2-font DejaVu subset with its own
 fonts.conf. No other package is required (no dependencies).
 
+  tkinter-8.6.14-cp312-cp312-android_24_arm64_v8a.whl   (real ARM64 phones)
+  tkinter-8.6.14-cp312-cp312-android_24_x86_64.whl      (x86_64 emulators)
 
 REQUIREMENT: COMPANION X SERVER
 --------------------------------
@@ -31,17 +33,6 @@ INSTALL
 1. Install the wheel matching your device architecture via PipManager.
 2. No extra packages, no TCL_LIBRARY/TK_LIBRARY setup: importing the
    bootstrap module below wires everything to the bundled files.
-
-HOW TO INSTALL
---------------
-
-1. Open PythonSTB and go to PipManager.
-2. Write `tkinter` in the box and press "Install".
-3. Wait for the install to finish. Done and ready to use it.
-
-   If PipManager ever reports that something else is missing, install
-   it the same way: write its name in the box and press "Install".
-
 
 QUICK START
 -----------
