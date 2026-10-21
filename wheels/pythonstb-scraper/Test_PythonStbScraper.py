@@ -164,7 +164,8 @@ try:
     else:
         check("the real page came through", r.status == 200, str(r.status))
         check("the real title was read", bool(r.title), r.title[:60])
-        check("the real text was read", "Example" in (r.text or ""), (r.text or "")[:60])
+        check("the real text was read", bool(r.text) and "domain" in r.text.lower(),
+              (r.text or "")[:60])
         check("the real rows are a list", isinstance(r.rows, list), str(type(r.rows)))
         check("the elapsed time is reported", r.elapsed_ms > 0, "%.0f ms" % r.elapsed_ms)
         check("the result is true", bool(r) is True)
