@@ -128,15 +128,24 @@ WHAT THE TEST SCRIPT COVERS
 ---------------------------
 
 Test_PythonStbScraper runs from the PythonSTB Scripts/Tests folder and prints
-[PASS], [FAIL] or [SKIP] for each check, then a summary line.
+[PASS], [FAIL] or [SKIP] for each check, then a summary line.  It imports
+nothing but the standard library and pythonstb_scraper itself, so everything
+heavy is reached through the package.
 
-* the package imports, is version 1.0.0 and is a compiled module
+* the package imports, is version 1.1.1 and is a compiled module
+* the version of the module is the version of the installed package
 * every public name is there
 * no JavaScript file is left on disk
-* the JavaScript of a page runs and changes the page
+* no Cloudflare code and no engine code are inside the compiled module
+* the JavaScript of a page runs, changes the page, and the engine gives the
+  result back
 * the title, the table rows and the visible text are read
 * the text of a script is not part of the visible text
-* a page behind a Cloudflare challenge is fetched and read
+* a real page from the internet is fetched, rendered and read
+* a real Cloudflare site is fetched, and the package tells the truth about
+  the challenge it met
+* a page behind a Cloudflare challenge is fetched and read, the answer is
+  right and the clearance cookie is used
 * the result carries the status, the title, the rows, the text and the time
 * scrape(), fetch(), render() and fetch_render() all work
 * a server that fails twice is retried
