@@ -57,6 +57,16 @@ try:
     check("the version is 1.1.1", pythonstb_scraper.__version__ == "1.1.1",
           pythonstb_scraper.__version__)
     try:
+        from importlib.metadata import version as _dist_version
+
+        installed = _dist_version("pythonstb-scraper")
+        check("the version is the installed one",
+              pythonstb_scraper.__version__ == installed,
+              "the module says %s, the package says %s"
+              % (pythonstb_scraper.__version__, installed))
+    except Exception as exc:
+        skip("the version is the installed one", str(exc)[:60])
+    try:
         from pythonstb_scraper import _scraper
 
         native = getattr(_scraper, "__file__", "")
