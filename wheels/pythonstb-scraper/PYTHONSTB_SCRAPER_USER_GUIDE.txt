@@ -116,9 +116,10 @@ ANDROID RUNTIME NOTES
   imported, and the page to document conversion runs at native speed.
 * The JavaScript engine is the separate `pythonstb_render` package. It comes
   with the install, so there is nothing extra to do.
-* The Cloudflare handling comes from the app's own solver, so inside the app
-  a challenge is worked through by itself. Outside the app the package still
-  works, as a plain client.
+* The Cloudflare handling is not in this package. The solver of the app does
+  that work and hands the result back, so inside the app a challenge is
+  worked through by itself. Outside the app the package still works, as a
+  plain client.
 * A network connection is required to fetch a page.
 * The renderer keeps the page in memory while it works. Very large pages cost
   more time and memory than small ones.

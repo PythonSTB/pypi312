@@ -47,7 +47,7 @@ section("0. the module and its native core")
 try:
     import pythonstb_scraper
     check("import pythonstb_scraper", True, "version %s" % pythonstb_scraper.__version__)
-    check("the version is 1.0.0", pythonstb_scraper.__version__ == "1.0.0",
+    check("the version is 1.1.1", pythonstb_scraper.__version__ == "1.1.1",
           pythonstb_scraper.__version__)
     try:
         from pythonstb_scraper import _scraper
@@ -64,6 +64,28 @@ try:
     folder = os.path.dirname(os.path.abspath(pythonstb_scraper.__file__))
     leaked = [f for f in os.listdir(folder) if f.endswith((".js", ".pyx"))]
     check("no javascript on disk", not leaked, ",".join(leaked) or "none")
+    try:
+        with open(native, "rb") as fh:
+            native_bytes = fh.read()
+        inside = [w for w in (b"ClearanceCache", b"_JSParser", b"CloudflareBypass",
+                              b"solve_v2_js", b"cf_clearance")
+                  if w in native_bytes]
+        check("no cloudflare code inside", not inside,
+              ",".join(x.decode() for x in inside) or "none")
+        check("it calls the solver of the app", b"cfstbsolver" in native_bytes)
+    except Exception as exc:
+        check("no cloudflare code inside", False, "EXC: " + str(exc))
+    try:
+        check("the solver of the app is there", pythonstb_scraper.cf_available() is True)
+    except Exception as exc:
+        check("the solver of the app is there", False, "EXC: " + str(exc))
+    try:
+        import pythonstb_render
+        check("the engine comes from pythonstb_render",
+              pythonstb_render.__version__ == "1.1.1",
+              "pythonstb_render %s" % pythonstb_render.__version__)
+    except Exception as exc:
+        check("the engine comes from pythonstb_render", False, "EXC: " + str(exc))
 except Exception as e:
     check("import pythonstb_scraper", False, "EXC: " + str(e))
     print("\n===== RESULT: PASS=%d FAIL=%d SKIP=%d =====" % (PASS, FAIL, SKIP))
