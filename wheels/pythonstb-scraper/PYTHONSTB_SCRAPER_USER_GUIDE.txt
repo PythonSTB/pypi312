@@ -114,6 +114,8 @@ ANDROID RUNTIME NOTES
 
 * The package is one compiled module. Nothing is read from disk when it is
   imported, and the page to document conversion runs at native speed.
+* The JavaScript engine is the separate `pythonstb_render` package. It comes
+  with the install, so there is nothing extra to do.
 * The Cloudflare handling comes from the app's own solver, so inside the app
   a challenge is worked through by itself. Outside the app the package still
   works, as a plain client.
