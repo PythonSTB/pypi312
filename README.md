@@ -6,7 +6,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Android](https://img.shields.io/badge/Android-24+-green?logo=android&logoColor=white)](https://developer.android.com)
-[![Arch](https://img.shields.io/badge/Arch-arm64_+_x86__64-orange)](https://pythonstb.gitlab.io/pypi312/wheels/)
+[![Arch](https://img.shields.io/badge/Arch-arm64_+_x86__64-orange)](https://pythonstb.github.io/pypi312/wheels/)
 [![License](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE)
 
 </div>
@@ -28,13 +28,13 @@ Wheels built info:
 ### Install via pip
 
 ```bash
-pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ <package>
+pip install --extra-index-url https://pythonstb.github.io/pypi312/wheels/ <package>
 ```
 
 ### Example: Install numpy
 
 ```bash
-pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
+pip install --extra-index-url https://pythonstb.github.io/pypi312/wheels/ numpy
 ```
 
 ---
@@ -62,7 +62,7 @@ pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ numpy
 | scikit-image | arm64_v8a, x86_64 | Image algorithms |
 | scipy | arm64_v8a, x86_64 | Scientific computing |
 | tkinter | arm64_v8a, x86_64 | GUI toolkit (Tcl/Tk 8.6) |
-| + many more | | [See full list below](https://pythonstb.gitlab.io/pypi312/wheels/) |
+| + many more | | [See full list below](https://pythonstb.github.io/pypi312/wheels/) |
 
 <details>
 <summary><h2>Some of Package List</h2></summary>
@@ -125,13 +125,13 @@ pypi312/
 ### Option A: Extra Index URL (Recommended)
 
 ```bash
-pip install --extra-index-url https://pythonstb.gitlab.io/pypi312/wheels/ <package>
+pip install --extra-index-url https://pythonstb.github.io/pypi312/wheels/ <package>
 ```
 
 ### Option B: Find-Links (Per Package)
 
 ```bash
-pip install --find-links https://pythonstb.gitlab.io/pypi312/wheels/<package>/ <package>
+pip install --find-links https://pythonstb.github.io/pypi312/wheels/<package>/ <package>
 ```
 
 ### Option C: Global pip Configuration
@@ -139,13 +139,13 @@ pip install --find-links https://pythonstb.gitlab.io/pypi312/wheels/<package>/ <
 **Windows** (`%APPDATA%\pip\pip.ini`):
 ```ini
 [global]
-extra-index-url = https://pythonstb.gitlab.io/pypi312/wheels/
+extra-index-url = https://pythonstb.github.io/pypi312/wheels/
 ```
 
 **Linux/macOS** (`~/.pip/pip.conf`):
 ```ini
 [global]
-extra-index-url = https://pythonstb.gitlab.io/pypi312/wheels/
+extra-index-url = https://pythonstb.github.io/pypi312/wheels/
 ```
 
 Install plain `pip install <package>`.
@@ -160,11 +160,11 @@ Install plain `pip install <package>`.
 import subprocess
 import sys
 
-GITLAB_INDEX = "https://pythonstb.gitlab.io/pypi312/wheels/"
+GITHUB_INDEX = "https://pythonstb.github.io/pypi312/wheels/"
 
 subprocess.check_call([
     sys.executable, "-m", "pip", "install",
-    "--extra-index-url", GITLAB_INDEX,
+    "--extra-index-url", GITHUB_INDEX,
     "numpy",
     "pandas",
     "duckdb",
